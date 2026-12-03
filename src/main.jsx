@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from '@app/App.jsx';
 import './styles/index.css';
-import { syncThemeColor } from '@app/services/theme/ThemeColorService.js';
+import { syncThemeColor } from '@app/services/themes/ThemeColorService.js';
 
 const container = document.getElementById('root');
 const tree = (
