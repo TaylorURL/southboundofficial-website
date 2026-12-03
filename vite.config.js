@@ -8,12 +8,8 @@ const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
 export default defineConfig({
   plugins: [react()],
   build: {
-    // A module script is loaded by every engine from Chrome 61 and Safari 11
-    // onward, and optional chaining arrives in both a good deal later. An
-    // engine in that gap fetches the bundle, fails to parse it on the first
-    // `?.` and runs none of it, so the whole site goes inert behind a
-    // SyntaxError no handler can catch. Lowering the output below ES2020 costs
-    // under a kilobyte across both chunks and removes the gap entirely.
+    // Below ES2020 so browsers that run module scripts but not `?.` (Chrome 61+, Safari 11+)
+    // don't fail to parse the whole bundle. Costs under a kilobyte.
     target: 'es2019',
     modulePreload: { polyfill: false },
     // React and the router change far less often than the site does, so they
@@ -35,11 +31,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
-      '@components': fileURLToPath(new URL('./src/app/components', import.meta.url)),
-      '@sections': fileURLToPath(new URL('./src/app/sections', import.meta.url)),
-      '@views': fileURLToPath(new URL('./src/app/views', import.meta.url)),
-      '@constants': fileURLToPath(new URL('./src/app/constants', import.meta.url)),
+      '@app': fileURLToPath(new URL('./src', import.meta.url)),
+      '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '@views': fileURLToPath(new URL('./src/views', import.meta.url)),
+      '@constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
     },
   },
 });

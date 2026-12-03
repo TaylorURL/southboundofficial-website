@@ -34,7 +34,7 @@ export default [
   },
   // Build scripts and the server entry run in Node, never in a browser.
   {
-    files: ['scripts/**/*.js', 'src/entry-server.jsx', 'middleware.js'],
+    files: ['scripts/**/*.js', 'src/EntryServer.jsx', 'middleware.js'],
     languageOptions: { globals: { ...globals.node } },
     rules: { 'react-refresh/only-export-components': 'off' },
   },

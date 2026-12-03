@@ -1,7 +1,5 @@
-// Writes every route into a document of its own, so the first screen arrives in
-// the HTML rather than after the bundle has downloaded and run. Each document
-// carries its own title, description and canonical, the two faces the first
-// screen sets type in, and the stylesheet inline.
+// Writes each route to its own HTML file, so the first screen shows before the bundle runs.
+// Each file gets its own title, description and canonical, preloaded fonts and the stylesheet inline.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -10,7 +8,7 @@ const DIST = 'dist';
 const SSR = 'node_modules/.southbound-ssr';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
 const { render, META, ORIGIN } = await import(
-  pathToFileURL(join(process.cwd(), SSR, 'entry-server.js')).href
+  pathToFileURL(join(process.cwd(), SSR, 'EntryServer.js')).href
 );
 
 const assets = readdirSync(join(DIST, 'assets'));
@@ -20,10 +18,8 @@ const preloadFonts = ['big-shoulders-display-var', 'archivo-var']
   .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
   .join('\n    ');
 
-// React emits an image preload for each eager image with a srcSet into the body, where
-// the parser meets it no sooner than the image itself. Lifted into the head it
-// is found first, and given the largest source as its href for browsers that do
-// not read imagesrcset on a link.
+// React puts image preloads in the body, found no sooner than the image; move them to the head,
+// with the largest source as href for browsers that ignore imagesrcset on a link.
 const PRELOAD = /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*\/?>/gi;
 const lift = (body) => {
   const tags = (body.match(PRELOAD) || []).map((tag) => {
