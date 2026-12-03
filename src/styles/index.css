@@ -238,9 +238,6 @@
     @apply tap inline-flex h-12 items-center justify-center gap-3 px-7 font-mono text-xs font-bold uppercase transition-colors focus-visible:outline-signal-500;
     letter-spacing: 0.18em;
   }
-  .btn-solid {
-    @apply btn bg-bone-50 text-ink-900 hover:bg-bone-100;
-  }
   .btn-line {
     @apply btn border border-bone-50/30 text-bone-50 hover:border-bone-50;
   }
