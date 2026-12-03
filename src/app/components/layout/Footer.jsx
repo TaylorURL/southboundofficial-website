@@ -2,7 +2,7 @@
 // the rail in small type beneath it.
 import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
-import { BRAND, LEGAL } from '@constants/brand.js';
+import { BRAND, LEGAL } from '@constants/brand/BrandConstants.js';
 import InstagramIcon from '@components/ui/InstagramIcon.jsx';
 import { Monogram } from '@components/ui/Marks.jsx';
 

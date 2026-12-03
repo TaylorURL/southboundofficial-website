@@ -1,6 +1,6 @@
-import { BRAND } from '@constants/brand.js';
+import { BRAND } from '@constants/brand/BrandConstants.js';
 import Page from '@components/layout/Page.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 const QUESTIONS = [
   {

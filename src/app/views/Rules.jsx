@@ -1,8 +1,8 @@
-import { BRAND } from '@constants/brand.js';
-import { GIVEAWAY } from '@constants/giveaway.js';
-import { SPONSOR, RULES_UPDATED } from '@constants/rules.js';
+import { BRAND } from '@constants/brand/BrandConstants.js';
+import { GIVEAWAY } from '@constants/giveaways/GiveawayConstants.js';
+import { SPONSOR, RULES_UPDATED } from '@constants/giveaways/RuleConstants.js';
 import { Clause as Rule, Fill, LegalPage } from '@components/ui/Legal.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 function when(iso) {
   const time = Date.parse(iso);

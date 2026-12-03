@@ -1,8 +1,8 @@
-import { BRAND } from '@constants/brand.js';
-import { SPONSOR } from '@constants/rules.js';
+import { BRAND } from '@constants/brand/BrandConstants.js';
+import { SPONSOR } from '@constants/giveaways/RuleConstants.js';
 import InstagramIcon from '@components/ui/InstagramIcon.jsx';
 import { Fill, LegalPage } from '@components/ui/Legal.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function Contact() {
   usePageTitle('Contact | SouthBound Truck Merch');

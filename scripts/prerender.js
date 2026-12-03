@@ -10,7 +10,7 @@ const DIST = 'dist';
 const SSR = 'node_modules/.southbound-ssr';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
 const { render, META, ORIGIN } = await import(
-  pathToFileURL(join(process.cwd(), SSR, 'entry-server.js')).href
+  pathToFileURL(join(process.cwd(), SSR, 'EntryServer.js')).href
 );
 
 const assets = readdirSync(join(DIST, 'assets'));

@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Colours are read from the token block in src/index.css, so a theme is a
+// Colours are read from the token block in src/styles/index.css, so a theme is a
 // change of variables rather than a second set of classes.
 const role = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 

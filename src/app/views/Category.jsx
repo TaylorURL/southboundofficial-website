@@ -1,10 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
-import { CATEGORIES, DROP } from '@constants/shop.js';
+import { CATEGORIES, DROP } from '@constants/shop/ShopConstants.js';
 import Page from '@components/layout/Page.jsx';
 import Photo from '@components/ui/Photo.jsx';
 import Plate from '@components/ui/Plate.jsx';
 import NotFound from '@views/NotFound.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 // A product with a photo shows it; one without carries its category's plate.
 function Product({ item, plate }) {

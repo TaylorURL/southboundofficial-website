@@ -1,7 +1,7 @@
-import { BRAND } from '@constants/brand.js';
+import { BRAND } from '@constants/brand/BrandConstants.js';
 import Page from '@components/layout/Page.jsx';
 import InstagramIcon from '@components/ui/InstagramIcon.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function Winners() {
   usePageTitle('Winners | SouthBound Giveaways');

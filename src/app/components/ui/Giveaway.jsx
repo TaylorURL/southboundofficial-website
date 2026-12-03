@@ -2,8 +2,8 @@
 // giveaway that is open: its headline, the three steps to an entry, the
 // countdown once there is one, and where to go next.
 import { Link } from 'react-router-dom';
-import { BRAND } from '@constants/brand.js';
-import { GIVEAWAY, ENTRY_STEPS, LIVE } from '@constants/giveaway.js';
+import { BRAND } from '@constants/brand/BrandConstants.js';
+import { GIVEAWAY, ENTRY_STEPS, LIVE } from '@constants/giveaways/GiveawayConstants.js';
 import Countdown from '@components/ui/Countdown.jsx';
 import InstagramIcon from '@components/ui/InstagramIcon.jsx';
 

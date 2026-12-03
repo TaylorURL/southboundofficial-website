@@ -1,11 +1,11 @@
-import { HEADLINE } from '@constants/giveaway.js';
+import { HEADLINE } from '@constants/giveaways/GiveawayConstants.js';
 import {
   EntrySteps,
   GiveawayActions,
   GiveawayCountdown,
   PrizePhoto,
 } from '@components/ui/Giveaway.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function Giveaway() {
   usePageTitle('Current Giveaway | SouthBound Giveaways');

@@ -1,4 +1,4 @@
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 import { Link } from 'react-router-dom';
 
 export default function NotFound() {

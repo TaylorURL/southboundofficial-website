@@ -1,4 +1,4 @@
-import { HEADLINE } from '@constants/giveaway.js';
+import { HEADLINE } from '@constants/giveaways/GiveawayConstants.js';
 import {
   EntrySteps,
   GiveawayActions,

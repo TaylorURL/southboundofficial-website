@@ -1,7 +1,7 @@
 import { StaticRouter } from 'react-router';
 import { renderToString } from 'react-dom/server';
 import App from '@app/App.jsx';
-import { META, ORIGIN } from '@constants/meta.js';
+import { META, ORIGIN } from '@constants/seo/MetaConstants.js';
 
 export { META, ORIGIN };
 

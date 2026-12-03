@@ -14,7 +14,7 @@ import Rules from '@views/Rules.jsx';
 import Privacy from '@views/Privacy.jsx';
 import Terms from '@views/Terms.jsx';
 import Contact from '@views/Contact.jsx';
-import { useClickEffect } from '@app/hooks/useClickEffect.js';
+import { useClickEffect } from '@app/hooks/chrome/useClickEffect.js';
 
 // A new page opens at its top, or at the section its link names. It opens
 // there at once: the page's smooth scrolling would otherwise slide the new page

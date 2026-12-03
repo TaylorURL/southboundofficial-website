@@ -5,9 +5,9 @@
 // page. On a phone the Menu button opens the same destinations as one sheet.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BRAND, NAV } from '@constants/brand.js';
+import { BRAND, NAV } from '@constants/brand/BrandConstants.js';
 import InstagramIcon from '@components/ui/InstagramIcon.jsx';
-import { syncThemeColor } from '@app/themeColor.js';
+import { syncThemeColor } from '@app/services/theme/ThemeColorService.js';
 
 const THEMES = [
   ['dark', 'Dark'],

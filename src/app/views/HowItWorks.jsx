@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Page from '@components/layout/Page.jsx';
-import { usePageTitle } from '@app/hooks/usePageTitle.js';
+import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 const STEPS = [
   {
