@@ -1,13 +1,5 @@
-/**
- * Holds the site offline while TaylorURL has it paused, and lets every page
- * through the rest of the time.
- *
- * TaylorURL pauses a client's site once an invoice is a week past due and
- * lifts the pause a few minutes after it is paid. The answer comes from its
- * own endpoint, and anything short of a clear yes from there - an error, a
- * slow reply, no reply - leaves the site up, so trouble on that side never
- * takes this site down with it.
- */
+// Shows the offline page while TaylorURL has the site paused. Anything short of a
+// clear "paused" (an error, a slow reply, no reply) leaves the site up.
 
 const SITE = 'southboundofficial.website';
 const STATUS_URL = `https://www.taylorurl.com/api/site-status?site=${SITE}`;

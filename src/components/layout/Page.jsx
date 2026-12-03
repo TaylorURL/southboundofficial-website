@@ -1,6 +1,3 @@
-// The frame every page a tile or the menu opens shares: a line naming where the
-// page sits, its title, a line under the title when it needs one, and what it
-// holds beneath.
 export default function Page({ eyebrow, title, lead, wide = false, children }) {
   return (
     <article className="px-5 pb-24 pt-14 sm:pt-20">

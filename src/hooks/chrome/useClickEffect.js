@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 
-// One hairline ring opens from the point of a press and is gone inside half a
-// second. It draws on a fixed layer of its own that takes no pointer events,
-// so it never clips and never stands between a finger and a control. Left
-// button only, and nothing at all under reduced motion.
+// The ring layer is fixed and takes no pointer events, so it never clips or blocks a control.
+// Off under reduced motion.
 export function useClickEffect() {
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -61,13 +61,8 @@
   line-gap-override: 0%;
 }
 
-/* nav: n11-mega-menu - columns: 2, feature cell: promo card, scrim: dim only, open on: hover+click; an announcement strip sits above it and scrolls away */
-/* footer: ft5-statement */
-/* panel: mm4-full-bleed-canvas */
-
-/* The token block. Every colour the site draws is one of these, held as RGB
-   channels so Tailwind can lay an opacity over any of them. Dark is the brand;
-   light and gray are the same roles re-inked, chosen from the menu. */
+/* Every colour the site draws, held as bare RGB channels so Tailwind can add opacity.
+   Light and gray reuse the same role names as dark. */
 :root,
 :root[data-theme='dark'] {
   --ink-950: 5 5 5;

@@ -1,4 +1,3 @@
-// The two marks, served from /brand at the widths the page draws them.
 export function Wordmark({ className = '', eager = false, alt = 'SouthBound' }) {
   return (
     <img

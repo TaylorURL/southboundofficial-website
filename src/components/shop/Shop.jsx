@@ -4,8 +4,6 @@ import { Wordmark } from '@components/marks/Marks.jsx';
 import Photo from '@components/photos/Photo.jsx';
 import Plate from '@components/photos/Plate.jsx';
 
-// One tile per corner of the store, the way the drop is browsed on a phone:
-// tap a tile and that corner opens as a page of its own.
 function Tile({ to, label, ground, wide = false, labelClass = '', children }) {
   return (
     <li className={wide ? 'col-span-2 lg:col-span-1' : undefined}>
@@ -44,8 +42,6 @@ function CategoryArt({ category }) {
   );
 }
 
-// The home page ends on these tiles, and the Shop page is these tiles. On the
-// Shop page the heading is the page's own.
 export default function Shop({ page = false }) {
   const Heading = page ? 'h1' : 'h2';
   return (

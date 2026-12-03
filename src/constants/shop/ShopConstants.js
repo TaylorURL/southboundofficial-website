@@ -1,11 +1,5 @@
-// The storefront. Prices and entry counts stay empty until they are set, and a
-// product without a price shows as dropping soon rather than as something that
-// can be bought. A category's `image` is a photo for its tile and a product's
-// is its own; until one is set the tile or card carries the category's drawn
-// plate.
-//
-// Photos live under /public/shop, 640 pixels wide and cut out of their
-// backgrounds so they sit on any theme's ground.
+// Leave a price empty until it is set: the product then shows as dropping soon.
+// Photos in /public/shop are 640px wide with no background, so they sit on any theme.
 const photo = (name, height) => ({ src: `/shop/${name}-640.webp`, width: 640, height });
 
 const CLASSIC = {

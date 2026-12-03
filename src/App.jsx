@@ -16,9 +16,8 @@ import TermsView from '@views/legal/TermsView.jsx';
 import ContactView from '@views/contact/ContactView.jsx';
 import { useClickEffect } from '@app/hooks/chrome/useClickEffect.js';
 
-// A new page opens at its top, or at the section its link names. It opens
-// there at once: the page's smooth scrolling would otherwise slide the new page
-// up from wherever the last one was left.
+// Jump to the top at once (unless the link names a section): smooth scrolling
+// would otherwise slide the new page up from where the last one was left.
 function ScrollOnNavigate() {
   const { pathname, hash } = useLocation();
   useEffect(() => {

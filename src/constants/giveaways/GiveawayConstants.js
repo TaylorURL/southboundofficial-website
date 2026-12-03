@@ -1,9 +1,5 @@
-// The giveaway that is open right now. An empty value is how a detail that is
-// not settled yet is held: the hero shows the countdown and the prize only once
-// both are filled in, and until then it points people at Instagram, where every
-// giveaway is announced first. Never put a plausible date or prize here to fill
-// the space, because it will be read as a real one. The Official Rules page
-// reads the same values, so the rules and the hero can never disagree.
+// Leave a detail empty until it is settled, never a stand-in: visitors read it as real.
+// The hero and the Official Rules page both read these values, so they always agree.
 export const GIVEAWAY = {
   number: '',
   prize: '',
@@ -21,7 +17,6 @@ export const GIVEAWAY = {
 
 export const ENTRY_STEPS = ['Shop', 'Check Out', 'Entered'];
 
-// Open once there is both a prize and an end time to count down to.
 export const LIVE = Boolean(GIVEAWAY.prize && !Number.isNaN(Date.parse(GIVEAWAY.endsAt)));
 
 export const HEADLINE = LIVE

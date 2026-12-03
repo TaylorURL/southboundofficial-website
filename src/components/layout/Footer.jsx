@@ -1,5 +1,3 @@
-// footer: ft5-statement. One closing line, then the brand, the legal links and
-// the rail in small type beneath it.
 import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
 import { BRAND, LEGAL } from '@constants/brand/BrandConstants.js';

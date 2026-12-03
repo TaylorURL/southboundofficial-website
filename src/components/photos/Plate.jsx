@@ -1,19 +1,5 @@
-// A drawing of the thing a block is about. Every plate shares one 160 grid and
-// one handful of inks, and carries no ground of its own, so it sits on whatever
-// card or tile draws it.
-//
-// A plate is drawn into the page, not fetched. Each one is a kilobyte of line
-// art on a page that already costs more than that in markup, so shipping it
-// inline is cheaper than four requests - and it removes the only way a plate
-// could ever fail to appear. As four separate files they were the only images
-// below the first screen the home page asked for while it parsed: the brand
-// marks down there are lazy, so a reader who opened the page and left again
-// inside the first moment cancelled the four plate requests and nothing else.
-// Gecko fires an image's error event on a load it cancelled exactly as on one
-// it could not fetch, which is why that departure arrived as four broken
-// drawings on four paths that were serving perfectly. Nothing here is
-// requested now, so there is nothing left to cancel, and the drawing is on
-// screen the moment its section is.
+// Inline SVG on a 160 grid with no background, so it can never fail to load.
+// Keep it inline: as files, a reader leaving early cancelled them and they were reported broken.
 const PLATES = {
   tee: (
     <>

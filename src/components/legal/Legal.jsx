@@ -17,8 +17,6 @@ export function Clause({ title, children }) {
   );
 }
 
-// The frame every legal page shares: an eyebrow, the title and the date the
-// text last changed.
 export function LegalPage({ title, updated, children }) {
   return (
     <article className="px-5 pb-24 pt-14 sm:pt-20">

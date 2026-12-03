@@ -6,7 +6,6 @@ import Plate from '@components/photos/Plate.jsx';
 import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-// A product with a photo shows it; one without carries its category's plate.
 function Product({ item, plate }) {
   const { image } = item;
   return (
@@ -41,8 +40,6 @@ function Product({ item, plate }) {
   );
 }
 
-// One corner of the store on a page of its own, with the other corners a tap
-// away underneath.
 export default function CategoryView() {
   const { category: id } = useParams();
   const category = CATEGORIES.find((entry) => entry.id === id);

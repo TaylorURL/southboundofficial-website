@@ -11,8 +11,6 @@ export const BRAND = {
   },
 };
 
-// The bar's three triggers and the panel each one opens: a group of
-// destinations with a line on where each leads, and one card beside them.
 export const NAV = [
   {
     id: 'shop',

@@ -1,8 +1,3 @@
-// nav: n11-mega-menu. panel: mm4-full-bleed-canvas. Each trigger in the bar
-// opens one full-width panel of grouped destinations with a line on each and a
-// promo card beside them; the panel stays mounted and crossfades between
-// triggers. An announcement strip sits above the bar and scrolls away with the
-// page. On a phone the Menu button opens the same destinations as one sheet.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BRAND, NAV } from '@constants/brand/BrandConstants.js';
@@ -133,9 +128,8 @@ function ThemePicker() {
   );
 }
 
-// The wide-screen panel. One element for every trigger: moving from one
-// trigger to the next swaps what is inside it rather than closing and opening
-// again, and the three bodies share one grid cell so its height never jumps.
+// One panel for every trigger, so switching triggers swaps what is inside instead of
+// closing and reopening; the bodies share one grid cell so the height never jumps.
 function WidePanel({ active, onPick, onEnter, onLeave }) {
   return (
     <div
@@ -304,9 +298,7 @@ export default function Header() {
   const open = Boolean(active) || menuOpen;
   return (
     <>
-      {/* The announcement strip scrolls away with the page; the bar below it
-          docks to the top. It carries the no-purchase disclosure on every
-          page, so it has no dismiss. */}
+      {/* No dismiss button: this strip carries the no-purchase disclosure on every page. */}
       <div className="announcement-bar relative flex h-banner items-center justify-center border-b border-signal-600 bg-signal-500 px-5 text-on-signal">
         <p className="label flex items-center gap-4 whitespace-nowrap font-bold">
           <span className="hidden sm:inline">Every Order Is an Entry</span>
@@ -405,14 +397,12 @@ export default function Header() {
         </header>
       </div>
 
-      {/* The page dims under an open panel. */}
       <div
         aria-hidden="true"
         data-state={open ? 'open' : 'closed'}
         className="nav-scrim fixed inset-0 z-scrim bg-ink-950/70"
       />
 
-      {/* On a phone the two things a visitor came for stay under the thumb. */}
       <div className="fixed inset-x-0 bottom-0 z-thumb border-t border-bone-50/10 bg-ink-950 px-4 pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="flex h-thumb items-center gap-3">
           <button
