@@ -1,7 +1,8 @@
 import { BRAND } from '@constants/brand/BrandConstants.js';
 import { SPONSOR } from '@constants/giveaways/RuleConstants.js';
 import InstagramIcon from '@components/icons/InstagramIcon.jsx';
-import { Fill, LegalPage } from '@components/legal/Legal.jsx';
+import { Fill } from '@components/legal/Fill.jsx';
+import { LegalPage } from '@components/legal/LegalPage.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function ContactView() {
