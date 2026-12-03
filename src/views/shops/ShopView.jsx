@@ -1,4 +1,4 @@
-import Shop from '@components/shop/Shop.jsx';
+import Shop from '@components/shops/Shop.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function ShopView() {

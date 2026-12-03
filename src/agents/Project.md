@@ -1,7 +1,7 @@
 # SouthBound website
 
 - The site is not launched. `vercel.json` sends `X-Robots-Tag: noindex` on every path; remove it at launch.
-- Products and prices live in `src/constants/shop/ShopConstants.js`; the giveaway lives in `src/constants/giveaways/GiveawayConstants.js`.
+- Products and prices live in `src/constants/shops/ShopConstants.js`; the giveaway lives in `src/constants/giveaways/GiveawayConstants.js`.
 - The Official Rules page reads the same giveaway file as the hero. Keep one source so they can't disagree.
 - Leave an empty field empty, never a placeholder date: visitors would read it as real. The countdown and prize show only once both prize and end time are set; until then the hero points to Instagram.
 - There is no database and no keys.

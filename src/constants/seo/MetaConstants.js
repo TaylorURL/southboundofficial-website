@@ -1,6 +1,6 @@
 // Each route's title and description, written into its own document at build
 // time so a crawler and a slow phone both get them without running the bundle.
-import { CATEGORIES } from '@constants/shop/ShopConstants.js';
+import { CATEGORIES } from '@constants/shops/ShopConstants.js';
 
 export const ORIGIN = 'https://southboundofficial.website';
 

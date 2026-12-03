@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CATEGORIES } from '@constants/shop/ShopConstants.js';
+import { CATEGORIES } from '@constants/shops/ShopConstants.js';
 import { Wordmark } from '@components/marks/Marks.jsx';
 import Photo from '@components/photos/Photo.jsx';
 import Plate from '@components/photos/Plate.jsx';
