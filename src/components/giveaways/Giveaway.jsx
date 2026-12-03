@@ -4,8 +4,8 @@
 import { Link } from 'react-router-dom';
 import { BRAND } from '@constants/brand/BrandConstants.js';
 import { GIVEAWAY, ENTRY_STEPS, LIVE } from '@constants/giveaways/GiveawayConstants.js';
-import Countdown from '@components/ui/Countdown.jsx';
-import InstagramIcon from '@components/ui/InstagramIcon.jsx';
+import Countdown from '@components/giveaways/Countdown.jsx';
+import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 
 export function PrizePhoto() {
   if (!LIVE || !GIVEAWAY.image) return null;

@@ -4,7 +4,7 @@ import {
   GiveawayActions,
   GiveawayCountdown,
   PrizePhoto,
-} from '@components/ui/Giveaway.jsx';
+} from '@components/giveaways/Giveaway.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function Giveaway() {

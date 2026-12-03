@@ -4,8 +4,8 @@ import {
   GiveawayActions,
   GiveawayCountdown,
   PrizePhoto,
-} from '@components/ui/Giveaway.jsx';
-import { Wordmark } from '@components/ui/Marks.jsx';
+} from '@components/giveaways/Giveaway.jsx';
+import { Wordmark } from '@components/marks/Marks.jsx';
 
 export default function Hero() {
   return (

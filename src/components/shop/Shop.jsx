@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '@constants/shop/ShopConstants.js';
-import { Wordmark } from '@components/ui/Marks.jsx';
-import Photo from '@components/ui/Photo.jsx';
-import Plate from '@components/ui/Plate.jsx';
+import { Wordmark } from '@components/marks/Marks.jsx';
+import Photo from '@components/photos/Photo.jsx';
+import Plate from '@components/photos/Plate.jsx';
 
 // One tile per corner of the store, the way the drop is browsed on a phone:
 // tap a tile and that corner opens as a page of its own.

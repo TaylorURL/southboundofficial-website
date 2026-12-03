@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Plate from '@components/ui/Plate.jsx';
+import Plate from '@components/photos/Plate.jsx';
 
 // A product photo out of /public/shop, and what happens when one of them does
 // not arrive.

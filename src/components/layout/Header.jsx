@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BRAND, NAV } from '@constants/brand/BrandConstants.js';
-import InstagramIcon from '@components/ui/InstagramIcon.jsx';
+import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 import { syncThemeColor } from '@app/services/theme/ThemeColorService.js';
 
 const THEMES = [

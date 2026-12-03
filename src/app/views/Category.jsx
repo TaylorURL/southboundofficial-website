@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { CATEGORIES, DROP } from '@constants/shop/ShopConstants.js';
 import Page from '@components/layout/Page.jsx';
-import Photo from '@components/ui/Photo.jsx';
-import Plate from '@components/ui/Plate.jsx';
+import Photo from '@components/photos/Photo.jsx';
+import Plate from '@components/photos/Plate.jsx';
 import NotFound from '@views/NotFound.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 

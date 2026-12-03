@@ -1,6 +1,6 @@
 import { BRAND } from '@constants/brand/BrandConstants.js';
 import Page from '@components/layout/Page.jsx';
-import InstagramIcon from '@components/ui/InstagramIcon.jsx';
+import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function Winners() {
