@@ -1,11 +1,9 @@
 import { HEADLINE } from '@constants/giveaways/GiveawayConstants.js';
-import {
-  EntrySteps,
-  GiveawayActions,
-  GiveawayCountdown,
-  PrizePhoto,
-} from '@components/giveaways/Giveaway.jsx';
-import { Wordmark } from '@components/marks/Marks.jsx';
+import { EntrySteps } from '@components/giveaways/EntrySteps.jsx';
+import { GiveawayActions } from '@components/giveaways/GiveawayActions.jsx';
+import { GiveawayCountdown } from '@components/giveaways/GiveawayCountdown.jsx';
+import { PrizePhoto } from '@components/giveaways/PrizePhoto.jsx';
+import { Wordmark } from '@components/marks/Wordmark.jsx';
 
 export default function Hero() {
   return (

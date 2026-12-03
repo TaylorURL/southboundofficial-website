@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SplitRail from '@taylorurl/split-rail';
 import { BRAND, LEGAL } from '@constants/brand/BrandConstants.js';
 import InstagramIcon from '@components/icons/InstagramIcon.jsx';
-import { Monogram } from '@components/marks/Marks.jsx';
+import { Monogram } from '@components/marks/Monogram.jsx';
 
 export default function Footer() {
   return (

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { BRAND } from '@constants/brand/BrandConstants.js';
 import { SPONSOR } from '@constants/giveaways/RuleConstants.js';
-import { Clause, LegalPage } from '@components/legal/Legal.jsx';
+import { Clause } from '@components/legal/Clause.jsx';
+import { LegalPage } from '@components/legal/LegalPage.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 export default function TermsView() {

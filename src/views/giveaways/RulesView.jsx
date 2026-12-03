@@ -1,7 +1,9 @@
 import { BRAND } from '@constants/brand/BrandConstants.js';
 import { GIVEAWAY } from '@constants/giveaways/GiveawayConstants.js';
 import { SPONSOR, RULES_UPDATED } from '@constants/giveaways/RuleConstants.js';
-import { Clause as Rule, Fill, LegalPage } from '@components/legal/Legal.jsx';
+import { Clause as Rule } from '@components/legal/Clause.jsx';
+import { Fill } from '@components/legal/Fill.jsx';
+import { LegalPage } from '@components/legal/LegalPage.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 function when(iso) {
