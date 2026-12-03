@@ -37,8 +37,7 @@ export default defineConfig({
     alias: {
       '@app': fileURLToPath(new URL('./src', import.meta.url)),
       '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
-      '@sections': fileURLToPath(new URL('./src/app/sections', import.meta.url)),
-      '@views': fileURLToPath(new URL('./src/app/views', import.meta.url)),
+      '@views': fileURLToPath(new URL('./src/views', import.meta.url)),
       '@constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
     },
   },

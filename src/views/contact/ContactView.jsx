@@ -4,7 +4,7 @@ import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 import { Fill, LegalPage } from '@components/legal/Legal.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-export default function Contact() {
+export default function ContactView() {
   usePageTitle('Contact | SouthBound Truck Merch');
 
   return (

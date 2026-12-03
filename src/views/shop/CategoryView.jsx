@@ -3,7 +3,7 @@ import { CATEGORIES, DROP } from '@constants/shop/ShopConstants.js';
 import Page from '@components/layout/Page.jsx';
 import Photo from '@components/photos/Photo.jsx';
 import Plate from '@components/photos/Plate.jsx';
-import NotFound from '@views/NotFound.jsx';
+import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
 // A product with a photo shows it; one without carries its category's plate.
@@ -43,12 +43,12 @@ function Product({ item, plate }) {
 
 // One corner of the store on a page of its own, with the other corners a tap
 // away underneath.
-export default function Category() {
+export default function CategoryView() {
   const { category: id } = useParams();
   const category = CATEGORIES.find((entry) => entry.id === id);
   usePageTitle(`${category ? category.label : 'Not Found'} | SouthBound Truck Merch`);
 
-  if (!category) return <NotFound />;
+  if (!category) return <NotFoundView />;
   const items = DROP.filter((item) => item.category === category.id);
 
   return (

@@ -15,7 +15,7 @@ function when(iso) {
   });
 }
 
-export default function Rules() {
+export default function RulesView() {
   usePageTitle('Official Rules | SouthBound Giveaways');
 
   const sponsor = <Fill value={SPONSOR.legalName} missing="Sponsor's legal business name" />;

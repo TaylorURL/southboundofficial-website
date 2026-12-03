@@ -21,7 +21,7 @@ const QUESTIONS = [
   },
 ];
 
-export default function Faq() {
+export default function FAQView() {
   usePageTitle('FAQ | SouthBound Giveaways');
 
   return (

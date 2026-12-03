@@ -4,7 +4,7 @@ import { SPONSOR } from '@constants/giveaways/RuleConstants.js';
 import { Clause, Fill, LegalPage } from '@components/legal/Legal.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-export default function Privacy() {
+export default function PrivacyView() {
   usePageTitle('Privacy | SouthBound Truck Merch');
 
   return (

@@ -4,7 +4,7 @@ import { SPONSOR } from '@constants/giveaways/RuleConstants.js';
 import { Clause, LegalPage } from '@components/legal/Legal.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-export default function Terms() {
+export default function TermsView() {
   usePageTitle('Terms | SouthBound Truck Merch');
 
   return (

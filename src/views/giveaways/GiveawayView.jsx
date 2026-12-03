@@ -7,7 +7,7 @@ import {
 } from '@components/giveaways/Giveaway.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-export default function Giveaway() {
+export default function GiveawayView() {
   usePageTitle('Current Giveaway | SouthBound Giveaways');
 
   return (

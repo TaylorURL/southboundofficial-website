@@ -20,7 +20,7 @@ const STEPS = [
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorksView() {
   usePageTitle('How It Works | SouthBound Giveaways');
 
   return (
