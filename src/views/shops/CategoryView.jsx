@@ -6,7 +6,9 @@ import Plate from '@components/photos/Plate.jsx';
 import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 
-function Product({ item, plate }) {
+// The photos are what this page is for, so they are asked for with the document rather than
+// after layout: a lazy photo here would be the last request open and the first one lost.
+function Product({ item, plate, eager }) {
   const { image } = item;
   return (
     <li className="flex flex-col">
@@ -15,6 +17,7 @@ function Product({ item, plate }) {
           <Photo
             image={image}
             plate={plate}
+            eager={eager}
             className="h-auto w-[88%] object-contain"
             plateClassName="w-3/5 max-w-[12rem]"
           />
@@ -77,8 +80,8 @@ export default function CategoryView() {
     >
       {items.length ? (
         <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {items.map((item) => (
-            <Product key={item.id} item={item} plate={category.plate} />
+          {items.map((item, index) => (
+            <Product key={item.id} item={item} plate={category.plate} eager={index < 4} />
           ))}
         </ul>
       ) : (
