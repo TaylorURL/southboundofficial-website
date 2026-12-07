@@ -120,8 +120,12 @@
         // the owner calls `failed`, dropped on `recovered`, and sent anyway after RECOVERY_WAIT_MS.
         var RECOVERY_WAIT_MS = 10000;
         var pending = {};
+        // A module script is held on the same terms without the tag, because the boot retry
+        // further down owns every one of them and always answers with one or the other. The
+        // build writes that tag itself, so an attribute on it in this file would not survive.
         function recovers(target) {
-          return !!(target.hasAttribute && target.hasAttribute('data-recovers'));
+          if (target.hasAttribute && target.hasAttribute('data-recovers')) return true;
+          return target.tagName === 'SCRIPT' && target.type === 'module' && !!target.src;
         }
         function defer(url, message) {
           if (pending[url]) return;
@@ -275,6 +279,95 @@
             );
           };
         }
+      })();
+    </script>
+    <script>
+      // Every page here is prerendered, so a visitor whose entry bundle never arrives is
+      // left looking at a finished page that answers nothing it is tapped on - the menu,
+      // the theme picker and the countdown are all dead and nothing says so. One fresh
+      // fetch gets it on a connection that dropped the first; when that fails as well the
+      // reader is told and given the page back instead of being left guessing.
+      (function () {
+        var RETRY = 'data-boot-retry';
+        var retried = false;
+        var told = false;
+        function failure(url) {
+          return 'Failed to load script: ' + url;
+        }
+        // The reporter holds a data-recovers failure for ten seconds and waits to be told
+        // which it was; exactly one of these is called for every failure it holds.
+        function drop(url) {
+          try {
+            if (window.__reporter) window.__reporter.recovered(url);
+          } catch (ignored) {}
+        }
+        function keep(url) {
+          try {
+            if (window.__reporter) window.__reporter.failed(url, failure(url));
+          } catch (ignored) {}
+        }
+        // The notice carries its own styling, because the bundle that never arrived is
+        // the one that would have rendered anything else.
+        function tell(url) {
+          if (told) return;
+          told = true;
+          keep(url);
+          var bar = document.createElement('div');
+          bar.id = 'boot-notice';
+          bar.setAttribute('role', 'status');
+          bar.style.cssText =
+            'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;' +
+            'flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;' +
+            'padding:14px 16px;background:#141414;color:#fff;text-align:center;' +
+            'font:600 14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif';
+          var said = document.createElement('span');
+          said.textContent = 'This page did not load all the way, so parts of it will not respond.';
+          var again = document.createElement('button');
+          again.type = 'button';
+          again.textContent = 'Reload';
+          again.style.cssText =
+            'flex:none;padding:8px 18px;border:0;border-radius:999px;background:#fff;' +
+            'color:#141414;cursor:pointer;font:700 14px/1 system-ui,-apple-system,sans-serif';
+          again.addEventListener('click', function () {
+            location.reload();
+          });
+          bar.appendChild(said);
+          bar.appendChild(again);
+          (document.body || document.documentElement).appendChild(bar);
+        }
+        function refetch(url) {
+          var next = document.createElement('script');
+          next.type = 'module';
+          next.setAttribute(RETRY, '');
+          next.setAttribute('data-recovers', '');
+          // A query the host ignores, so this is a fresh fetch rather than whatever a
+          // proxy or the browser kept for the first one.
+          next.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'boot=' + Date.now();
+          next.addEventListener('load', function () {
+            drop(url);
+          });
+          next.addEventListener('error', function () {
+            drop(next.src);
+            tell(url);
+          });
+          document.head.appendChild(next);
+        }
+        // Capture phase, because a script that fails to load does not bubble. A module
+        // script fires this when any file in its graph fails, so the retry covers the
+        // shared chunk the entry imports as well.
+        window.addEventListener(
+          'error',
+          function (event) {
+            var script = event.target;
+            if (!script || script === window || script.tagName !== 'SCRIPT') return;
+            if (script.type !== 'module' || !script.src) return;
+            if (script.hasAttribute(RETRY)) return;
+            if (retried) return;
+            retried = true;
+            refetch(script.src);
+          },
+          true,
+        );
       })();
     </script>
     <!-- The analytics site key is public on purpose: the collector accepts it only from
