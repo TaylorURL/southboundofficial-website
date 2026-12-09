@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Plate from '@components/photos/Plate.jsx';
 
-// What takes a shop photo away is the connection, not the file: every photo still in flight
-// on a reset connection ends at the same instant, so a page of four loses all four at once.
-// The tries are therefore spaced rather than stacked - a second ask half a second later finds
-// the same dead connection, and only a wait long enough for the browser to open a new one
-// tells a photo that is missing from a photo that was merely in flight. The last try failing
-// is the first outcome worth showing a reader or reporting.
-// A lazy photo is asked for after layout, which on a page whose subject is its photos leaves
-// them the last requests open and the only ones an interruption can land on; `eager` is for
-// those, so the preload scanner starts them with the document instead.
-// `data-recovers` makes the page's reporter hold the first error until `tell` reports how it ended.
+// Spaced waits in ms: a reset connection drops every photo in flight at once, so a retry only
+// helps after the browser has had time to open a new connection. Only the last failure is shown.
 const WAITS = [500, 2500];
 
 export default function Photo({
@@ -74,9 +66,12 @@ export default function Photo({
       alt=""
       width={image.width}
       height={image.height}
+      // `eager` is for pages whose subject is their photos: lazy ones are asked for after layout,
+      // last of all, where an interruption lands; eager starts them with the document.
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
+      // Makes the page's reporter hold the first error until `tell` reports how it ended.
       data-recovers=""
       className={className}
       onLoad={(event) => arrived(event.currentTarget)}
