@@ -120,9 +120,8 @@
         // the owner calls `failed`, dropped on `recovered`, and sent anyway after RECOVERY_WAIT_MS.
         var RECOVERY_WAIT_MS = 10000;
         var pending = {};
-        // A module script is held on the same terms without the tag, because the boot retry
-        // further down owns every one of them and always answers with one or the other. The
-        // build writes that tag itself, so an attribute on it in this file would not survive.
+        // Module scripts are held without the tag: the boot retry below answers for every one.
+        // The build writes that tag, so an attribute added to it here would not survive.
         function recovers(target) {
           if (target.hasAttribute && target.hasAttribute('data-recovers')) return true;
           return target.tagName === 'SCRIPT' && target.type === 'module' && !!target.src;
@@ -282,11 +281,8 @@
       })();
     </script>
     <script>
-      // Every page here is prerendered, so a visitor whose entry bundle never arrives is
-      // left looking at a finished page that answers nothing it is tapped on - the menu,
-      // the theme picker and the countdown are all dead and nothing says so. One fresh
-      // fetch gets it on a connection that dropped the first; when that fails as well the
-      // reader is told and given the page back instead of being left guessing.
+      // Pages are prerendered, so a lost entry bundle leaves a page that looks done but is dead
+      // (menu, theme picker, countdown). Fetch it once more; if that fails too, tell the reader.
       (function () {
         var RETRY = 'data-boot-retry';
         var retried = false;
@@ -352,9 +348,8 @@
           });
           document.head.appendChild(next);
         }
-        // Capture phase, because a script that fails to load does not bubble. A module
-        // script fires this when any file in its graph fails, so the retry covers the
-        // shared chunk the entry imports as well.
+        // Capture phase: a failed script load does not bubble. A module script fires this when
+        // any file in its graph fails, so the retry also covers the shared chunk the entry imports.
         window.addEventListener(
           'error',
           function (event) {
