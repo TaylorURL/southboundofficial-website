@@ -302,13 +302,23 @@
     </script>
     <script>
       // Pages are prerendered, so a lost entry bundle leaves a page that looks done but is dead
-      // (menu, theme picker, countdown). Fetch it once more; if that fails too, tell the reader.
+      // (menu, theme picker, countdown). Ask for it again, a few times and spaced out, because
+      // the connection that lost it is usually back within seconds; when none of the tries
+      // answers, tell the reader.
       (function () {
         var RETRY = 'data-boot-retry';
         // The retry runs on the connection that just lost a fetch, so it can hang for longer
         // than the reporter will hold its report; past this the page is treated as not coming,
         // because a reader sitting in front of a dead page is owed the notice either way.
         var RETRY_DEADLINE_MS = 20000;
+        // The tries are spaced, because a connection that has just lost a fetch is usually
+        // down for a moment rather than for good: a second try sent at once runs inside the
+        // same outage and loses with it, which strands a reader whose connection came back a
+        // second later behind a notice on a page that works. The shop photo's recovery is
+        // spaced for this reason and the entry bundle, which the whole page waits on, was not.
+        // Waits before the second, third and fourth try; the last one starts around nine
+        // seconds in, inside the deadline the reader is owed.
+        var RETRY_WAITS = [500, 2500, 6000];
         var retried = false;
         var told = false;
         // A reason is carried into the message, so a report says which of these happened
@@ -387,39 +397,60 @@
           return false;
         }
         function refetch(url) {
-          var next = document.createElement('script');
-          var ended = false;
-          next.type = 'module';
-          next.setAttribute(RETRY, '');
-          next.setAttribute('data-recovers', '');
-          // A query the host ignores, so this is a fresh fetch rather than whatever a
-          // proxy or the browser kept for the first one.
-          next.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'boot=' + Date.now();
+          var started = Date.now();
+          var tries = 0;
+          var answered = false;
           var deadline = setTimeout(function () {
-            if (ended) return;
-            ended = true;
-            tell(url, 'the second try had still not answered after 20 seconds');
+            if (answered) return;
+            tell(url, 'the tries had still not answered after 20 seconds');
           }, RETRY_DEADLINE_MS);
-          next.addEventListener('load', function () {
+          function give(why) {
+            answered = true;
             clearTimeout(deadline);
-            ended = true;
-            drop(url);
-            untell();
-          });
-          next.addEventListener('error', function () {
-            clearTimeout(deadline);
-            // The retry carries data-recovers, so the reporter is holding a report under the
-            // retry's own url as well; the one sent for the entry below is the whole account.
-            drop(next.src);
-            if (ended) return;
-            ended = true;
-            tell(
-              url,
-              arrived(next.src) ? 'the file itself arrived; a file it imports did not' : null,
-            );
-          });
+            tell(url, why);
+          }
+          function attempt() {
+            var next = document.createElement('script');
+            next.type = 'module';
+            next.setAttribute(RETRY, '');
+            next.setAttribute('data-recovers', '');
+            // A query the host ignores, so this is a fresh fetch rather than whatever a
+            // proxy or the browser kept for the first one.
+            next.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'boot=' + Date.now();
+            tries += 1;
+            next.addEventListener('load', function () {
+              answered = true;
+              clearTimeout(deadline);
+              drop(url);
+              untell();
+            });
+            next.addEventListener('error', function () {
+              // This try carries data-recovers, so the reporter is holding a report under its
+              // own url as well; the one sent for the entry below is the whole account.
+              drop(next.src);
+              if (answered) return;
+              // Bytes that arrived mean the entry is reachable and the loss is inside its
+              // graph, where no further try can follow it: the reader's reload is the recovery.
+              if (arrived(next.src)) {
+                give('the file itself arrived; a file it imports did not');
+                return;
+              }
+              if (tries <= RETRY_WAITS.length) {
+                setTimeout(attempt, RETRY_WAITS[tries - 1]);
+                return;
+              }
+              give(
+                'none of its ' +
+                  tries +
+                  ' tries over ' +
+                  Math.round((Date.now() - started) / 1000) +
+                  ' seconds answered',
+              );
+            });
+            document.head.appendChild(next);
+          }
           trying(url);
-          document.head.appendChild(next);
+          attempt();
         }
         // Capture phase: a failed script load does not bubble. A module script fires this when
         // any file in its graph fails, and the retry can only replace the entry: the module map
