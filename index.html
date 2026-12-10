@@ -117,8 +117,14 @@
             held.push({ kind: kind, message: String(message), stack: String(stack || '') });
         }
         // A data-recovers tag retries its file, so its first error is held, not sent: sent when
-        // the owner calls `failed`, dropped on `recovered`, and sent anyway after RECOVERY_WAIT_MS.
+        // the owner calls `failed`, dropped on `recovered`, and sent anyway when neither comes.
+        // Each of those three sends a message of its own, so a report always says which it was.
         var RECOVERY_WAIT_MS = 10000;
+        // A retry that has said it is under way gets far longer than that, because the
+        // connection that lost the first fetch is the one the retry runs on: a report sent
+        // out from under a recovery still in flight reads exactly like a visitor who never
+        // got the file, and the reader goes on to get the whole working site.
+        var RECOVERY_LIMIT_MS = 60000;
         var pending = {};
         // Module scripts are held without the tag: the boot retry below answers for every one.
         // The build writes that tag, so an attribute added to it here would not survive.
@@ -126,23 +132,37 @@
           if (target.hasAttribute && target.hasAttribute('data-recovers')) return true;
           return target.tagName === 'SCRIPT' && target.type === 'module' && !!target.src;
         }
+        function arm(url, message, wait, why) {
+          pending[url] = {
+            message: message,
+            timer: setTimeout(function () {
+              delete pending[url];
+              report('resource', message + why);
+            }, wait),
+          };
+        }
         function defer(url, message) {
           if (pending[url]) return;
-          pending[url] = setTimeout(function () {
-            delete pending[url];
-            report('resource', message);
-          }, RECOVERY_WAIT_MS);
+          arm(url, message, RECOVERY_WAIT_MS, ' (nothing offered to try it again)');
         }
         function settle(url) {
-          var timer = pending[url];
-          if (!timer) return;
-          clearTimeout(timer);
+          var held = pending[url];
+          if (!held) return null;
+          clearTimeout(held.timer);
           delete pending[url];
+          return held;
         }
         window.__reporter = {
           held: held,
           replay: function () {
             return held.slice();
+          },
+          // A retry says here that it is under way, so the hold waits on how the retry ends
+          // instead of expiring from under it. Whichever way it ends, one of the two below
+          // still closes the hold, and a retry that ends no way at all is reported as that.
+          recovering: function (url) {
+            var held = settle(url);
+            if (held) arm(url, held.message, RECOVERY_LIMIT_MS, ' (the second try never ended)');
           },
           // The owner of a data-recovers tag calls exactly one of these for each failure:
           // `recovered` drops the held report, `failed` sends it at once.
@@ -285,29 +305,43 @@
       // (menu, theme picker, countdown). Fetch it once more; if that fails too, tell the reader.
       (function () {
         var RETRY = 'data-boot-retry';
+        // The retry runs on the connection that just lost a fetch, so it can hang for longer
+        // than the reporter will hold its report; past this the page is treated as not coming,
+        // because a reader sitting in front of a dead page is owed the notice either way.
+        var RETRY_DEADLINE_MS = 20000;
         var retried = false;
         var told = false;
-        function failure(url) {
-          return 'Failed to load script: ' + url;
+        // A reason is carried into the message, so a report says which of these happened
+        // rather than three different faults arriving under one sentence.
+        function failure(url, why) {
+          return 'Failed to load script: ' + url + (why ? ' (' + why + ')' : '');
         }
-        // The reporter holds a data-recovers failure for ten seconds and waits to be told
-        // which it was; exactly one of these is called for every failure it holds.
+        // The reporter holds a data-recovers failure and waits to be told which it was;
+        // exactly one of these is called for every failure it holds.
         function drop(url) {
           try {
             if (window.__reporter) window.__reporter.recovered(url);
           } catch (ignored) {}
         }
-        function keep(url) {
+        function keep(url, why) {
           try {
-            if (window.__reporter) window.__reporter.failed(url, failure(url));
+            if (window.__reporter) window.__reporter.failed(url, failure(url, why));
+          } catch (ignored) {}
+        }
+        // Said before the retry goes out, so the hold waits on the retry rather than on ten
+        // seconds of its own: on a slow connection the retry can land well after that, and
+        // the report that went out meanwhile claimed a working site had never loaded.
+        function trying(url) {
+          try {
+            if (window.__reporter) window.__reporter.recovering(url);
           } catch (ignored) {}
         }
         // The notice carries its own styling, because the bundle that never arrived is
         // the one that would have rendered anything else.
-        function tell(url) {
+        function tell(url, why) {
           if (told) return;
           told = true;
-          keep(url);
+          keep(url, why);
           var bar = document.createElement('div');
           bar.id = 'boot-notice';
           bar.setAttribute('role', 'status');
@@ -331,25 +365,67 @@
           bar.appendChild(again);
           (document.body || document.documentElement).appendChild(bar);
         }
+        // A retry that lands after the deadline has told the reader about a page that now
+        // works, so the notice comes back down. The report already sent says it was late.
+        function untell() {
+          if (!told) return;
+          told = false;
+          var bar = document.getElementById('boot-notice');
+          if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+        }
+        // A module script fires the same error whether the file itself was lost or a file it
+        // imports was, and the two need different answers. The retry's own bytes are what
+        // tells them apart: bytes that arrived mean the entry is reachable and the loss is
+        // inside its graph, where a retry cannot follow.
+        function arrived(url) {
+          try {
+            var seen = performance.getEntriesByName(url);
+            for (var i = 0; i < seen.length; i += 1) {
+              if (seen[i].encodedBodySize > 0) return true;
+            }
+          } catch (ignored) {}
+          return false;
+        }
         function refetch(url) {
           var next = document.createElement('script');
+          var ended = false;
           next.type = 'module';
           next.setAttribute(RETRY, '');
           next.setAttribute('data-recovers', '');
           // A query the host ignores, so this is a fresh fetch rather than whatever a
           // proxy or the browser kept for the first one.
           next.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'boot=' + Date.now();
+          var deadline = setTimeout(function () {
+            if (ended) return;
+            ended = true;
+            tell(url, 'the second try had still not answered after 20 seconds');
+          }, RETRY_DEADLINE_MS);
           next.addEventListener('load', function () {
+            clearTimeout(deadline);
+            ended = true;
             drop(url);
+            untell();
           });
           next.addEventListener('error', function () {
+            clearTimeout(deadline);
+            // The retry carries data-recovers, so the reporter is holding a report under the
+            // retry's own url as well; the one sent for the entry below is the whole account.
             drop(next.src);
-            tell(url);
+            if (ended) return;
+            ended = true;
+            tell(
+              url,
+              arrived(next.src) ? 'the file itself arrived; a file it imports did not' : null,
+            );
           });
+          trying(url);
           document.head.appendChild(next);
         }
         // Capture phase: a failed script load does not bubble. A module script fires this when
-        // any file in its graph fails, so the retry also covers the shared chunk the entry imports.
+        // any file in its graph fails, and the retry can only replace the entry: the module map
+        // keeps a failed import as an error for the life of the document, so the fresh entry
+        // url re-asks for the same imports and gets the old error back without a request. A
+        // lost shared chunk is therefore told to the reader, whose reload is what recovers it.
         window.addEventListener(
           'error',
           function (event) {
