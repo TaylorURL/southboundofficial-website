@@ -49,3 +49,6 @@ export const DROP = [
     image: CLASSIC.white,
   },
 ];
+
+// Flat shipping charged once per order. Leave it empty to ship free.
+export const SHIPPING = '';

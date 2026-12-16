@@ -10,7 +10,7 @@ export default function PrivacyView() {
   usePageTitle('Privacy | SouthBound Truck Merch');
 
   return (
-    <LegalPage title="Privacy" updated="2026-09-30">
+    <LegalPage title="Privacy" updated="2026-12-15">
       <Clause title="What This Site Keeps">
         <p>
           When you visit, the site records which pages you open and how long each one stays on
@@ -29,6 +29,17 @@ export default function PrivacyView() {
           it can be fixed.
         </p>
         <p>The error report never includes anything you type.</p>
+      </Clause>
+
+      <Clause title="Orders">
+        <p>
+          Your cart is kept in your browser until you check out. Payment is taken by Stripe, which
+          has its own privacy policy. Card details go to Stripe and never reach this site.
+        </p>
+        <p>
+          SouthBound receives your name, email, phone number and shipping address to fill and ship
+          your order.
+        </p>
       </Clause>
 
       <Clause title="Giveaway Entries">
