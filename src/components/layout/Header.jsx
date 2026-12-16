@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { BRAND, NAV } from '@constants/brand/BrandConstants.js';
 import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 import { syncThemeColor } from '@app/services/themes/ThemeColorService.js';
+import { useCart } from '@app/hooks/carts/useCart.js';
 
 const THEMES = [
   ['dark', 'Dark'],
@@ -24,6 +25,24 @@ function writeStore(key, value) {
   } catch {
     // Private mode: the choice holds for this page only.
   }
+}
+
+function CartLink() {
+  const { count } = useCart();
+  return (
+    <Link
+      to="/cart"
+      aria-label={count ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart'}
+      className="btn-line h-11 gap-2 px-4 hover:opacity-90 cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500"
+    >
+      Cart
+      {count ? (
+        <span className="grid h-6 min-w-6 place-items-center rounded-full bg-signal-500 px-1.5 font-mono text-xs text-on-signal">
+          {count}
+        </span>
+      ) : null}
+    </Link>
+  );
 }
 
 function MenuIcon({ open }) {
@@ -376,6 +395,7 @@ export default function Header() {
               >
                 Shop to Enter
               </Link>
+              <CartLink />
               <button
                 id="menu-trigger"
                 type="button"
