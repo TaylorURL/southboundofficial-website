@@ -14,8 +14,6 @@ import RulesView from '@views/giveaways/RulesView.jsx';
 import PrivacyView from '@views/legal/PrivacyView.jsx';
 import TermsView from '@views/legal/TermsView.jsx';
 import ContactView from '@views/contact/ContactView.jsx';
-import CartView from '@views/carts/CartView.jsx';
-import ThanksView from '@views/checkout/ThanksView.jsx';
 import { useClickEffect } from '@app/hooks/chrome/useClickEffect.js';
 
 // Jump to the top at once (unless the link names a section): smooth scrolling
@@ -48,8 +46,6 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyView />} />
           <Route path="/terms" element={<TermsView />} />
           <Route path="/contact" element={<ContactView />} />
-          <Route path="/cart" element={<CartView />} />
-          <Route path="/thanks" element={<ThanksView />} />
           <Route path="*" element={<NotFoundView />} />
         </Routes>
       </main>
