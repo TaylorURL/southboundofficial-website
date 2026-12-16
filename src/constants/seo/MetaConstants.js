@@ -24,6 +24,14 @@ export const META = {
       },
     ]),
   ),
+  '/cart': {
+    title: 'Cart | SouthBound Truck Merch',
+    description: 'Your SouthBound cart. Every order is entered into the giveaway open at checkout.',
+  },
+  '/thanks': {
+    title: 'Order Placed | SouthBound Truck Merch',
+    description: 'Your SouthBound order is placed and entered into the giveaway open at checkout.',
+  },
   '/giveaway': {
     title: 'Current Giveaway | SouthBound Giveaways',
     description:

@@ -5,11 +5,14 @@ import Photo from '@components/photos/Photo.jsx';
 import Plate from '@components/photos/Plate.jsx';
 import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
+import { addToCart, useCart } from '@app/hooks/carts/useCart.js';
 
 // The photos are what this page is for, so they are asked for with the document rather than
 // after layout: a lazy photo here would be the last request open and the first one lost.
 function Product({ item, plate, eager }) {
   const { image } = item;
+  const { items } = useCart();
+  const inCart = items.find((line) => line.id === item.id)?.quantity || 0;
   return (
     <li className="flex flex-col">
       <div className="sheen relative grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-ink-800">
@@ -35,10 +38,19 @@ function Product({ item, plate, eager }) {
       <button
         type="button"
         disabled={!item.price}
+        onClick={() => addToCart(item.id)}
         className="btn-line mt-4 w-full disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500 hover:opacity-90"
       >
         {item.price ? 'Add to Cart' : 'Drops Soon'}
       </button>
+      {inCart ? (
+        <Link
+          to="/cart"
+          className="tap label mt-2 inline-flex min-h-11 items-center justify-center text-bone-300 underline underline-offset-2 hover:text-bone-50 cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500"
+        >
+          {inCart} in Cart, View Cart
+        </Link>
+      ) : null}
     </li>
   );
 }
