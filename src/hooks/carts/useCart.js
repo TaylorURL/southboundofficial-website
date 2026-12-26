@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { DROP } from '@constants/shops/ShopConstants.js';
+import { FOR_SALE } from '@constants/shops/ShopConstants.js';
 
 // The cart is kept in this browser only, as [{ id, quantity }]. Every tab and every
 // component reads the same copy, so the header count and the cart page never disagree.
@@ -60,13 +60,13 @@ export function clearCart() {
   write(EMPTY);
 }
 
-// Lines whose product is gone or has no price are left out, so the cart only
+// Lines whose product is no longer for sale are left out, so the cart only
 // shows what checkout will accept.
 export function useCart() {
   const saved = useSyncExternalStore(subscribe, read, () => EMPTY);
   const items = saved
-    .map((line) => ({ ...line, product: DROP.find((entry) => entry.id === line.id) }))
-    .filter((line) => line.product && line.product.price);
+    .map((line) => ({ ...line, product: FOR_SALE.find((entry) => entry.id === line.id) }))
+    .filter((line) => line.product);
   const count = items.reduce((sum, line) => sum + line.quantity, 0);
   return { items, count };
 }
