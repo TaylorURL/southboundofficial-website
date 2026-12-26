@@ -13,7 +13,7 @@ function Tile({ to, label, ground, wide = false, labelClass = '', children }) {
         className="tap group relative grid aspect-square place-items-center overflow-hidden rounded-3xl hover:ring-2 hover:ring-signal-500 data-[wide]:aspect-[2/1] lg:data-[wide]:aspect-square cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500"
       >
         <div aria-hidden="true" className={`absolute inset-0 ${ground}`} />
-        <div className="absolute inset-x-0 bottom-16 top-0 grid place-items-center px-4 pt-4 transition-transform duration-nav group-hover:scale-105 sm:bottom-20">
+        <div className="absolute inset-x-0 bottom-16 top-0 grid grid-rows-[minmax(0,1fr)] place-items-center px-4 pt-4 transition-transform duration-nav group-hover:scale-105 sm:bottom-20">
           {children}
         </div>
         <span
@@ -34,7 +34,7 @@ function CategoryArt({ category }) {
     <Photo
       image={image}
       plate={category.plate}
-      className="h-auto max-h-full w-full object-contain"
+      className="h-full w-full object-contain"
       plateClassName="h-full w-auto max-w-full"
     />
   ) : (
@@ -82,7 +82,8 @@ export default function Shop({ page = false }) {
               key={category.id}
               to={`/shop/${category.id}`}
               label={category.label}
-              ground="sheen bg-ink-800"
+              ground={category.image?.ground === 'white' ? 'bg-white' : 'sheen bg-ink-800'}
+              labelClass={category.image?.ground === 'white' ? 'text-black' : ''}
             >
               <CategoryArt category={category} />
             </Tile>

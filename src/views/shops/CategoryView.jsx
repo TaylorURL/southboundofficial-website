@@ -1,59 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { CATEGORIES, DROP } from '@constants/shops/ShopConstants.js';
 import Page from '@components/layout/Page.jsx';
-import Photo from '@components/photos/Photo.jsx';
-import Plate from '@components/photos/Plate.jsx';
+import Product from '@components/shops/Product.jsx';
 import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
-import { addToCart, useCart } from '@app/hooks/carts/useCart.js';
-
-// The photos are what this page is for, so they are asked for with the document rather than
-// after layout: a lazy photo here would be the last request open and the first one lost.
-function Product({ item, plate, eager }) {
-  const { image } = item;
-  const { items } = useCart();
-  const inCart = items.find((line) => line.id === item.id)?.quantity || 0;
-  return (
-    <li className="flex flex-col">
-      <div className="sheen relative grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-ink-800">
-        {image ? (
-          <Photo
-            image={image}
-            plate={plate}
-            eager={eager}
-            className="h-auto w-[88%] object-contain"
-            plateClassName="w-3/5 max-w-[12rem]"
-          />
-        ) : (
-          <Plate name={plate} className="w-3/5 max-w-[12rem]" />
-        )}
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <h2 className="font-semibold leading-snug">{item.name}</h2>
-        {item.price ? <p className="font-mono text-sm">{item.price}</p> : null}
-      </div>
-      <p className="label mt-4 inline-flex w-fit bg-signal-500 px-2 py-1 font-bold text-on-signal">
-        Earns Entries
-      </p>
-      <button
-        type="button"
-        disabled={!item.price}
-        onClick={() => addToCart(item.id)}
-        className="btn-line mt-4 w-full disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500 hover:opacity-90"
-      >
-        {item.price ? 'Add to Cart' : 'Drops Soon'}
-      </button>
-      {inCart ? (
-        <Link
-          to="/cart"
-          className="tap label mt-2 inline-flex min-h-11 items-center justify-center text-bone-300 underline underline-offset-2 hover:text-bone-50 cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500"
-        >
-          {inCart} in Cart, View Cart
-        </Link>
-      ) : null}
-    </li>
-  );
-}
 
 export default function CategoryView() {
   const { category: id } = useParams();
@@ -91,9 +41,19 @@ export default function CategoryView() {
       }
     >
       {items.length ? (
-        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <ul
+          className={
+            items.length === 1 ? 'grid' : 'grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3'
+          }
+        >
           {items.map((item, index) => (
-            <Product key={item.id} item={item} plate={category.plate} eager={index < 4} />
+            <Product
+              key={item.id}
+              item={item}
+              plate={category.plate}
+              eager={index < 3}
+              wide={items.length === 1}
+            />
           ))}
         </ul>
       ) : (

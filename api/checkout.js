@@ -2,12 +2,14 @@
 // Opens a Stripe checkout for the cart. Prices come from ShopConstants, never from the
 // browser, and the money goes to SouthBound's connected account under TaylorURL's platform.
 import { BRAND } from '../src/constants/brand/BrandConstants.js';
-import { DROP, SHIPPING } from '../src/constants/shops/ShopConstants.js';
+import { FOR_SALE, SHIPPING } from '../src/constants/shops/ShopConstants.js';
 
 const PLATFORM_FEE_PERCENT = 0.01;
 const TRANSACTION_FEE_PERCENT = 0.04;
 const TEXAS_SALES_TAX_PERCENT = 0.0825;
 const MAX_QUANTITY = 20;
+// Well under the 100 line items Stripe takes, and under the 500 characters it takes in metadata.
+const MAX_LINES = 12;
 // An hour, not Stripe's default day, so a stale cart can't be paid at an old price.
 const SESSION_LIFETIME_SECONDS = 60 * 60;
 
@@ -44,19 +46,19 @@ export default async function handler(request, response) {
 
   const secret = process.env.STRIPE_SECRET_KEY;
   const account = process.env.STRIPE_CONNECTED_ACCOUNT_ID;
-  if (!secret || !account) {
+  if (!secret || !account || !SHIPPING) {
     return response.status(503).json({ error: 'Checkout opens soon.' });
   }
 
   const items = request.body?.items;
-  if (!Array.isArray(items) || items.length === 0 || items.length > DROP.length) {
+  if (!Array.isArray(items) || items.length === 0 || items.length > MAX_LINES) {
     return response.status(400).json({ error: 'Your cart is empty.' });
   }
 
   const lines = [];
   for (const { id, quantity } of items) {
-    const product = DROP.find((entry) => entry.id === id);
-    if (!product || !product.price) {
+    const product = FOR_SALE.find((entry) => entry.id === id);
+    if (!product) {
       return response.status(400).json({ error: 'An item in your cart is no longer for sale.' });
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
@@ -72,7 +74,7 @@ export default async function handler(request, response) {
     (sum, line) => sum + toCents(line.product.price) * line.quantity,
     0,
   );
-  const shipping = SHIPPING ? toCents(SHIPPING) : 0;
+  const shipping = toCents(SHIPPING);
   const salesTax = Math.round((subtotal + shipping) * TEXAS_SALES_TAX_PERCENT);
   const platformFee = Math.round(subtotal * PLATFORM_FEE_PERCENT);
   const transactionFee = Math.round(subtotal * TRANSACTION_FEE_PERCENT) + 30 + platformFee;

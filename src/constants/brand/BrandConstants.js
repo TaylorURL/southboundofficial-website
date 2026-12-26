@@ -18,9 +18,9 @@ export const NAV = [
     heading: 'Categories',
     items: [
       { href: '/shop/shirts', label: 'Shirts', note: 'Tees with the SouthBound wordmark' },
-      { href: '/shop/hoodies', label: 'Hoodies', note: 'The SB hoodie' },
-      { href: '/shop/caps', label: 'Caps', note: 'The SB snapback' },
-      { href: '/shop/decals', label: 'Decals', note: 'Die-cut SouthBound decals' },
+      { href: '/shop/hoodies', label: 'Hoodies', note: 'The Route to Riches hoodie' },
+      { href: '/shop/caps', label: 'Caps', note: 'The black suede hat' },
+      { href: '/shop/decals', label: 'Decals', note: 'Classic, Racing and holographic decals' },
     ],
     feature: {
       title: 'Every order is an entry',
