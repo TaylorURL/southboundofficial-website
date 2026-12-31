@@ -10,7 +10,6 @@ export const GIVEAWAY = {
   // ISO 8601 with an offset, e.g. '2026-10-01T09:00:00-05:00'
   startsAt: '',
   endsAt: '',
-  // Entries one order earns, and the entries one free mail-in entry earns.
   entriesPerOrder: '',
   entriesPerFreeEntry: '',
 };

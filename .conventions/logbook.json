@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 58,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "shared-state.md": "review finding 3 accepted; the held orders line now names its overlaps and its guard",
+    "src/hooks/carts/useCart.js": "review findings 1 and 2 accepted; a held order is kept in localStorage under its Stripe session id and /thanks takes out only the matching one",
+    "index.html": "the inline scripts stay in the page, because they must run before the bundle and when it never arrives; their comments over two lines were cut to the reason",
+    "src/components/giveaways/Countdown.jsx": "stays; GiveawayCountdown uses it and two views use that",
+    "src/models/shops/Variant.js": "variantOf is a rule about the thing sold, not a fixed value; ShopConstants imports it by relative path because api/checkout.js runs without the build's aliases",
+    "src/views/shops/parts/PhotoPicker.jsx": "was Views, a word kept for whole screens; named to match OptionPicker beside it",
+    "src/views/shops/parts": "Product, its option picker and its photo picker are used by CategoryView alone, so they sit in the view's parts folder",
+    "middleware.js": "stays; Vercel looks the name up at the repo top",
+    "api": "stays; Vercel builds functions only from api/ and serves each at its file path, which the cart page and outside checks call",
+    "run": "the rounds were run directly by the one agent that owns the repo, with no helper agents or Ralph loop, as the manager's brief says"
+  },
+  "misses": []
+}

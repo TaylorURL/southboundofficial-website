@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { variantOf } from '@constants/shops/ShopConstants.js';
-import OptionPicker from '@components/shops/OptionPicker.jsx';
-import Views from '@components/shops/Views.jsx';
+import { variantOf } from '@app/models/shops/Variant.js';
+import OptionPicker from '@views/shops/parts/OptionPicker.jsx';
+import PhotoPicker from '@views/shops/parts/PhotoPicker.jsx';
 import Photo from '@components/photos/Photo.jsx';
 import Plate from '@components/photos/Plate.jsx';
 import { usePreview } from '@app/hooks/shops/usePreview.js';
@@ -60,7 +60,7 @@ export default function Product({ item, plate, eager, wide = false }) {
           )}
         </div>
         {photos?.length > 1 ? (
-          <Views name={item.name} photos={photos} shown={view} onPick={setView} />
+          <PhotoPicker name={item.name} photos={photos} shown={view} onPick={setView} />
         ) : null}
       </div>
       <div className={wide ? '' : 'mt-4'}>

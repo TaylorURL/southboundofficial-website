@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Page from '@components/layout/Page.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
-import { clearCart } from '@app/hooks/carts/useCart.js';
+import { clearOrder } from '@app/hooks/carts/useCart.js';
 
 export default function ThanksView() {
   usePageTitle('Order Placed | SouthBound Truck Merch');
-  useEffect(clearCart, []);
+  const session = useSearchParams()[0].get('session_id');
+  useEffect(() => clearOrder(session), [session]);
 
   return (
     <Page title="Order Placed">
