@@ -1,3 +1,6 @@
+// Relative, not an alias: api/checkout.js loads this file outside the build.
+import { variantOf } from '../../models/shops/Variant.js';
+
 // Decal art in /public/shop has no background, so it sits on any theme.
 const photo = (name, height) => ({ src: `/shop/${name}-640.webp`, width: 640, height });
 
@@ -120,9 +123,8 @@ export const CATEGORIES = [
   { id: 'decals', plate: 'decal', label: 'Decals', image: CLASSIC.red },
 ];
 
-// One entry per listing. `colors` and `sizes` are optional: a listing that has them shows a picker,
-// and a size may carry its own price. `photos` are the views of a listing that has one color.
-// Nothing can be bought until `onSale` is true, so a hoodie can't be ordered before its sizes are known.
+// `colors` and `sizes` are optional and each shows a picker; a size may carry its own price.
+// `photos` are the views of a listing that has one color. Nothing sells until `onSale` is true.
 export const DROP = [
   { id: 'tee', name: 'SouthBound Tee', category: 'shirts', price: '', onSale: false },
   {
@@ -189,17 +191,6 @@ export const DROP = [
     ],
   },
 ];
-
-// The exact thing a buyer picked. Its id is what the cart stores and what checkout prices.
-export function variantOf(listing, color, size) {
-  const picks = [color, size].filter(Boolean);
-  return {
-    id: [listing.id, ...picks.map((pick) => pick.id)].join('-'),
-    name: [listing.name, ...picks.map((pick) => pick.label)].join(', '),
-    price: size?.price || listing.price,
-    onSale: listing.onSale,
-  };
-}
 
 // Everything that can be bought right now. The cart and checkout both read this list.
 export const FOR_SALE = DROP.flatMap((listing) =>

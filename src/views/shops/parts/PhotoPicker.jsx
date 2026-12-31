@@ -1,5 +1,4 @@
-// Small pictures under a listing's photo, one for each view of it.
-export default function Views({ name, photos, shown, onPick }) {
+export default function PhotoPicker({ name, photos, shown, onPick }) {
   return (
     <ul className="mt-3 flex gap-3">
       {photos.map((photo, index) => (

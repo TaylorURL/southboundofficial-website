@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Page from '@components/layout/Page.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
-import { MAX_QUANTITY, setQuantity, useCart } from '@app/hooks/carts/useCart.js';
+import { holdOrder, MAX_QUANTITY, setQuantity, useCart } from '@app/hooks/carts/useCart.js';
 
 const FOCUS =
   'cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-500';
@@ -64,16 +64,16 @@ export default function CartView() {
   const checkout = async () => {
     setBusy(true);
     setError('');
+    const order = items.map(({ id, quantity }) => ({ id, quantity }));
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: items.map(({ id, quantity }) => ({ id, quantity })),
-        }),
+        body: JSON.stringify({ items: order }),
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok && data.url) {
+        holdOrder(data.id, order);
         window.location.assign(data.url);
         return;
       }

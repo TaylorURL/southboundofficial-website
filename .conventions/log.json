@@ -1,0 +1,116 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "e418d36540ae md-files:596e62346984",
+    "README.md": "95ebec2eee06",
+    "eslint.config.js": "d2b0ccd0193a",
+    "middleware.js": "0fdef18de755",
+    "postcss.config.js": "e32657baf631",
+    "scripts/PrerenderService.js": "d136d8d4140d",
+    "src/App.jsx": "5abcfb601a21",
+    "src/EntryServer.jsx": "cb23cb8af533",
+    "src/components/giveaways/Countdown.jsx": "d29dded9836e",
+    "src/components/giveaways/EntrySteps.jsx": "cdd1ad03a7cc",
+    "src/components/giveaways/GiveawayActions.jsx": "7dc7637310b1",
+    "src/components/giveaways/GiveawayCountdown.jsx": "6b3dd59ac8de",
+    "src/components/giveaways/PrizePhoto.jsx": "a55b1e5be235",
+    "src/components/icons/InstagramIcon.jsx": "70ca3e759d52",
+    "src/components/layout/Footer.jsx": "d75d11575a6f",
+    "src/components/layout/Header.jsx": "3f502f5a7596 shared-state:2deb26c6976f",
+    "src/components/layout/Page.jsx": "322a3fdc7b4c",
+    "src/components/legal/Clause.jsx": "362ccadc703d",
+    "src/components/legal/Fill.jsx": "2f537fc87b8a",
+    "src/components/legal/LegalPage.jsx": "fddfa2861e6b",
+    "src/components/marks/Monogram.jsx": "0e8c41572f08",
+    "src/components/marks/Wordmark.jsx": "dc6859de4a8f",
+    "src/components/photos/Photo.jsx": "06e955bf673f",
+    "src/components/photos/Plate.jsx": "d5e206f01d53",
+    "src/components/shops/Shop.jsx": "424ec423e286",
+    "src/constants/brand/BrandConstants.js": "356169ee2ac8",
+    "src/constants/giveaways/GiveawayConstants.js": "35b9027a75a4",
+    "src/constants/giveaways/RuleConstants.js": "911d22c6e096",
+    "src/constants/seo/MetaConstants.js": "7ac5e1f98144",
+    "src/constants/shops/ShopConstants.js": "998701c3da70",
+    "src/constants/videos/VideoConstants.js": "fd035bc8f4f3",
+    "src/hooks/carts/useCart.js": "e82ba375971d",
+    "src/hooks/chrome/useClickEffect.js": "d4d30d308935",
+    "src/hooks/chrome/usePageTitle.js": "7bc76055c22c",
+    "src/hooks/shops/usePreview.js": "cd7ceaf97aa2",
+    "src/main.jsx": "88eaaba00e45",
+    "src/models/shops/Variant.js": "e1477ea31a9b",
+    "src/services/themes/ThemeColorService.js": "0f08d5ef7ad5",
+    "src/views/carts/CartView.jsx": "091a6ba6df40",
+    "src/views/checkout/ThanksView.jsx": "040ff123556c",
+    "src/views/contact/ContactView.jsx": "e9e0899c87ce",
+    "src/views/errors/NotFoundView.jsx": "fec2de28c73d",
+    "src/views/faqs/FAQView.jsx": "9b95c828d66b",
+    "src/views/giveaways/GiveawayView.jsx": "df37926245ef",
+    "src/views/giveaways/HowItWorksView.jsx": "8f715dd7a2e8",
+    "src/views/giveaways/RulesView.jsx": "855f430dbdbc",
+    "src/views/giveaways/WinnersView.jsx": "3a35f0af8cc3",
+    "src/views/home/HomeView.jsx": "2d2cc71944aa",
+    "src/views/home/parts/Hero.jsx": "9bddf4b741bb",
+    "src/views/home/parts/Videos.jsx": "a522c62e0b6a",
+    "src/views/legal/PrivacyView.jsx": "b06b27535e02",
+    "src/views/legal/TermsView.jsx": "1f8b4ddcb5a5",
+    "src/views/shops/CategoryView.jsx": "2a1a3c2b1bb1",
+    "src/views/shops/ShopView.jsx": "864aff7d3efc",
+    "src/views/shops/parts/OptionPicker.jsx": "a946562ee891",
+    "src/views/shops/parts/PhotoPicker.jsx": "511078cb30ba",
+    "src/views/shops/parts/Product.jsx": "e9af34641f44",
+    "tailwind.config.js": "c292a46eafd7",
+    "vite.config.js": "645dfbaf91eb"
+  },
+  "states": {
+    "cart in localStorage": {
+      "writers": "src/hooks/carts/useCart.js",
+      "guard": "storage is read in the same step as each write, src/hooks/carts/useCart.js:18, and /thanks subtracts only the lines of its own order, src/hooks/carts/useCart.js:86",
+      "verdict": "guarded"
+    },
+    "held orders in localStorage": {
+      "writers": "src/hooks/carts/useCart.js",
+      "guard": "one entry per Stripe session, removed before the cart is written, src/hooks/carts/useCart.js:90",
+      "verdict": "guarded"
+    },
+    "theme in localStorage": {
+      "writers": "src/components/layout/Header.jsx, index.html",
+      "guard": "the last pick stands, which is what was asked for, src/components/layout/Header.jsx:24",
+      "verdict": "harmless"
+    },
+    "reporter-console in localStorage": {
+      "writers": "index.html",
+      "guard": "a debugging switch; the last one stands, index.html:60",
+      "verdict": "harmless"
+    },
+    "pause answer in middleware memory": {
+      "writers": "middleware.js",
+      "guard": "either answer expires after a minute, middleware.js:11",
+      "verdict": "harmless"
+    },
+    "Stripe checkout session": {
+      "writers": "api/checkout.js",
+      "guard": "each session is its own page and charges only when paid; unpaid ones expire in an hour, api/checkout.js:14",
+      "verdict": "harmless"
+    },
+    "built pages in dist": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "the build script is the only caller, package.json:12",
+      "verdict": "one writer"
+    }
+  },
+  "kept": {
+    "api": "71bbff42f57e"
+  },
+  "misses": [],
+  "seal": "6e376a4df708"
+}

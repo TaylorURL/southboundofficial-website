@@ -1,5 +1,5 @@
-// Inline SVG on a 160 grid with no background, so it can never fail to load.
-// Keep it inline: as files, a reader leaving early cancelled them and they were reported broken.
+// Drawn on a 160 grid. Inline because this is what shows when a photo fails to load, and a
+// file cancelled by leaving the page is reported as a broken image.
 const PLATES = {
   tee: (
     <>

@@ -116,14 +116,11 @@
           if (held.length < 50)
             held.push({ kind: kind, message: String(message), stack: String(stack || '') });
         }
-        // A data-recovers tag retries its file, so its first error is held, not sent: sent when
-        // the owner calls `failed`, dropped on `recovered`, and sent anyway when neither comes.
-        // Each of those three sends a message of its own, so a report always says which it was.
+        // A data-recovers tag retries its file, so its first error is held: sent when the owner
+        // calls `failed` or never answers, dropped on `recovered`.
         var RECOVERY_WAIT_MS = 10000;
-        // A retry that has said it is under way gets far longer than that, because the
-        // connection that lost the first fetch is the one the retry runs on: a report sent
-        // out from under a recovery still in flight reads exactly like a visitor who never
-        // got the file, and the reader goes on to get the whole working site.
+        // Longer, because a retry runs on the connection that lost the first fetch, and a report
+        // sent while it is still running reads like a visitor who never got the file.
         var RECOVERY_LIMIT_MS = 60000;
         var pending = {};
         // Module scripts are held without the tag: the boot retry below answers for every one.
@@ -157,9 +154,8 @@
           replay: function () {
             return held.slice();
           },
-          // A retry says here that it is under way, so the hold waits on how the retry ends
-          // instead of expiring from under it. Whichever way it ends, one of the two below
-          // still closes the hold, and a retry that ends no way at all is reported as that.
+          // Called when a retry starts, so the hold waits for the retry's own end. A retry that
+          // never ends is reported as that.
           recovering: function (url) {
             var held = settle(url);
             if (held) arm(url, held.message, RECOVERY_LIMIT_MS, ' (the second try never ended)');
@@ -301,23 +297,15 @@
       })();
     </script>
     <script>
-      // Pages are prerendered, so a lost entry bundle leaves a page that looks done but is dead
-      // (menu, theme picker, countdown). Ask for it again, a few times and spaced out, because
-      // the connection that lost it is usually back within seconds; when none of the tries
-      // answers, tell the reader.
+      // Pages are prerendered, so a lost entry bundle leaves a page that looks done but is dead.
+      // Asks for it again, then tells the reader when no try answers.
       (function () {
         var RETRY = 'data-boot-retry';
-        // The retry runs on the connection that just lost a fetch, so it can hang for longer
-        // than the reporter will hold its report; past this the page is treated as not coming,
-        // because a reader sitting in front of a dead page is owed the notice either way.
+        // A retry can hang on the connection that lost the first fetch; past this the reader is
+        // told the page is dead.
         var RETRY_DEADLINE_MS = 20000;
-        // The tries are spaced, because a connection that has just lost a fetch is usually
-        // down for a moment rather than for good: a second try sent at once runs inside the
-        // same outage and loses with it, which strands a reader whose connection came back a
-        // second later behind a notice on a page that works. The shop photo's recovery is
-        // spaced for this reason and the entry bundle, which the whole page waits on, was not.
-        // Waits before the second, third and fourth try; the last one starts around nine
-        // seconds in, inside the deadline the reader is owed.
+        // Waits before the second, third and fourth try. Spaced, because a retry sent at once runs
+        // inside the same outage; the last starts about nine seconds in, inside the deadline.
         var RETRY_WAITS = [500, 2500, 6000];
         var retried = false;
         var told = false;
@@ -338,9 +326,8 @@
             if (window.__reporter) window.__reporter.failed(url, failure(url, why));
           } catch (ignored) {}
         }
-        // Said before the retry goes out, so the hold waits on the retry rather than on ten
-        // seconds of its own: on a slow connection the retry can land well after that, and
-        // the report that went out meanwhile claimed a working site had never loaded.
+        // Called before the retry goes out: on a slow connection the retry can land after the
+        // reporter's first wait, and a working page would be reported as broken.
         function trying(url) {
           try {
             if (window.__reporter) window.__reporter.recovering(url);
@@ -383,10 +370,8 @@
           var bar = document.getElementById('boot-notice');
           if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
         }
-        // A module script fires the same error whether the file itself was lost or a file it
-        // imports was, and the two need different answers. The retry's own bytes are what
-        // tells them apart: bytes that arrived mean the entry is reachable and the loss is
-        // inside its graph, where a retry cannot follow.
+        // A module script fires the same error for a lost file and a lost import. Bytes that
+        // arrived mean the entry is fine and the loss is in its imports, where a retry can't help.
         function arrived(url) {
           try {
             var seen = performance.getEntriesByName(url);
@@ -452,11 +437,8 @@
           trying(url);
           attempt();
         }
-        // Capture phase: a failed script load does not bubble. A module script fires this when
-        // any file in its graph fails, and the retry can only replace the entry: the module map
-        // keeps a failed import as an error for the life of the document, so the fresh entry
-        // url re-asks for the same imports and gets the old error back without a request. A
-        // lost shared chunk is therefore told to the reader, whose reload is what recovers it.
+        // Capture phase: a failed script load does not bubble. Only the entry can be retried: a
+        // failed import stays failed for the life of the document, so only a reload recovers it.
         window.addEventListener(
           'error',
           function (event) {

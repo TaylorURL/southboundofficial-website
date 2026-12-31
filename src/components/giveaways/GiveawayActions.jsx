@@ -3,7 +3,6 @@ import { BRAND } from '@constants/brand/BrandConstants.js';
 import { LIVE } from '@constants/giveaways/GiveawayConstants.js';
 import InstagramIcon from '@components/icons/InstagramIcon.jsx';
 
-// Shared by the home page's first screen and the Giveaway page, so both say the same thing.
 export function GiveawayActions() {
   return (
     <div className="mt-8 flex w-full max-w-md flex-col gap-3">

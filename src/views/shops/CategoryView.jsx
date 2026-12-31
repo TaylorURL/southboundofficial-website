@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { CATEGORIES, DROP } from '@constants/shops/ShopConstants.js';
 import Page from '@components/layout/Page.jsx';
-import Product from '@components/shops/Product.jsx';
+import Product from '@views/shops/parts/Product.jsx';
 import NotFoundView from '@views/errors/NotFoundView.jsx';
 import { usePageTitle } from '@app/hooks/chrome/usePageTitle.js';
 

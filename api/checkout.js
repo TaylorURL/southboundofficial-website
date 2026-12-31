@@ -123,5 +123,5 @@ export default async function handler(request, response) {
     console.error('Stripe checkout error:', session?.error?.message);
     return response.status(502).json({ error: 'Checkout is unavailable. Please try again.' });
   }
-  return response.status(200).json({ url: session.url });
+  return response.status(200).json({ id: session.id, url: session.url });
 }
