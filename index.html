@@ -38,12 +38,23 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://southboundofficial.website/#org",
-        "name": "SouthBound",
-        "url": "https://southboundofficial.website/",
-        "logo": "https://southboundofficial.website/icon-512.png",
-        "sameAs": ["https://www.instagram.com/southbound_offical/"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://southboundofficial.website/#org",
+            "name": "SouthBound",
+            "url": "https://southboundofficial.website/",
+            "logo": "https://southboundofficial.website/icon-512.png",
+            "sameAs": ["https://www.instagram.com/southbound_offical/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://southboundofficial.website/#website",
+            "name": "SouthBound",
+            "url": "https://southboundofficial.website/",
+            "publisher": { "@id": "https://southboundofficial.website/#org" }
+          }
+        ]
       }
     </script>
     <script>

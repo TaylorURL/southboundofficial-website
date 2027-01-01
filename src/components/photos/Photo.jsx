@@ -8,6 +8,7 @@ const WAITS = [500, 2500];
 export default function Photo({
   image,
   plate,
+  alt = '',
   eager = false,
   className = '',
   plateClassName = '',
@@ -63,7 +64,7 @@ export default function Photo({
         else if (node.complete) arrived(node);
       }}
       src={image.src}
-      alt=""
+      alt={alt}
       width={image.width}
       height={image.height}
       // `eager` is for pages whose subject is their photos: lazy ones are asked for after layout,

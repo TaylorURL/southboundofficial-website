@@ -31,7 +31,9 @@ export default function Product({ item, plate, eager, wide = false }) {
 
   const color = colors?.find((entry) => entry.id === colorId);
   const size = sizes?.find((entry) => entry.id === sizeId);
-  const image = colors ? (color || colors[preview]).image : photos?.[view];
+  const shownColor = colors && (color || colors[preview]);
+  const image = colors ? shownColor.image : photos?.[view];
+  const detail = colors ? shownColor.label : view > 0 && photos[view].label;
   const variant = variantOf(item, color, size);
   const missing = colors && !color ? 'Pick a Color' : sizes && !size ? 'Pick a Size' : '';
   const price = priceLabel(item, size);
@@ -47,6 +49,7 @@ export default function Product({ item, plate, eager, wide = false }) {
             <Photo
               image={image}
               plate={plate}
+              alt={detail ? `${item.name}, ${detail}` : item.name}
               eager={eager}
               className={
                 image.ground === 'photo'
