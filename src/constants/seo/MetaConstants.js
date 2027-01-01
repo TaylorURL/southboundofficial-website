@@ -1,5 +1,6 @@
 // Each route's title and description, written into its own document at build
 // time so a crawler and a slow phone both get them without running the bundle.
+// `noindex` keeps a page that is only for its own visitor out of search.
 import { CATEGORIES } from '@constants/shops/ShopConstants.js';
 
 export const ORIGIN = 'https://southboundofficial.website';
@@ -27,10 +28,12 @@ export const META = {
   '/cart': {
     title: 'Cart | SouthBound Truck Merch',
     description: 'Your SouthBound cart. Every order is entered into the giveaway open at checkout.',
+    noindex: true,
   },
   '/thanks': {
     title: 'Order Placed | SouthBound Truck Merch',
     description: 'Your SouthBound order is placed and entered into the giveaway open at checkout.',
+    noindex: true,
   },
   '/giveaway': {
     title: 'Current Giveaway | SouthBound Giveaways',

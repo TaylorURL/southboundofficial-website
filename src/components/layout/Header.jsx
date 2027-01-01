@@ -208,7 +208,7 @@ function PhoneMenu({ open, height, onPick }) {
       <nav aria-label="Menu" className="px-5 pb-[calc(var(--thumb-bar-h)+2rem)] pt-6">
         {NAV.map((section) => (
           <section key={section.id} className="border-b border-bone-50/10 pb-6 pt-2">
-            <h2 className="label mb-2 text-bone-500">{section.heading}</h2>
+            <p className="label mb-2 text-bone-500">{section.heading}</p>
             <ul>
               {section.items.map((item) => (
                 <li key={item.href}>

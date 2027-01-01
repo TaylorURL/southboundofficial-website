@@ -45,6 +45,25 @@ const inlineSheet = (html) =>
 const swap = (html, pattern, value) => (pattern.test(html) ? html.replace(pattern, value) : html);
 const ROOT = /<div id="root"><\/div>/;
 
+// The trail from the home page to a route, each step named as in its page title.
+const breadcrumbs = (route) => {
+  const parts = route.split('/').filter(Boolean);
+  const steps = parts.map((_, index) => {
+    const path = `/${parts.slice(0, index + 1).join('/')}`;
+    return { name: META[path].title.split(' | ')[0], item: `${ORIGIN}${path}` };
+  });
+  const trail = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', item: `${ORIGIN}/` }, ...steps].map((step, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...step,
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(trail)}</script>`;
+};
+
 function page(route, meta, at = route) {
   const { body, preloads } = lift(render(at));
   let out = shell.replace(
@@ -82,6 +101,16 @@ function page(route, meta, at = route) {
       /<meta property="og:url"[^>]*\/>/,
       `<meta property="og:url" content="${meta.href}" />`,
     );
+  } else {
+    // A missing page has no address of its own, and must not claim the home page's.
+    out = out
+      .replace(/\s*<link rel="canonical"[^>]*\/>/, '')
+      .replace(/\s*<meta property="og:url"[^>]*\/>/, '');
+  }
+  if (meta.noindex) {
+    out = out.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
+  } else if (route !== '/') {
+    out = out.replace('</head>', `  ${breadcrumbs(route)}\n  </head>`);
   }
   // React writes these attributes camel-cased; HTML reads them either way, and
   // tools that scan the document expect the lower-case spelling.
@@ -111,12 +140,15 @@ for (const [route, meta] of Object.entries(META)) {
 // Vercel answers anything it cannot match with dist/404.html, so a missing page
 // is a real 404 rather than the home page with a 200.
 {
-  let out = page(
+  const out = page(
     null,
-    { title: 'Not Found | SouthBound Truck Merch', description: 'That page is not here.' },
+    {
+      title: 'Not Found | SouthBound Truck Merch',
+      description: 'That page is not here.',
+      noindex: true,
+    },
     '/__missing__',
   );
-  out = out.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
   writeFileSync(join(DIST, '404.html'), out);
 }
 
